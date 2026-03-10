@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀 수익 & 직급 수익</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0e0f1a;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    width: 1080px;
+    min-height: 720px;
+    background: #0e0f1a;
+    padding: 48px 56px;
+    position: relative;
+  }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c3fb5, #4a2d8a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  /* Table */
+  .tier-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  .tier-table thead th {
+    background: rgba(100, 60, 180, 0.25);
+    color: #c084fc;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 16px;
+    text-align: center;
+    border-top: 1px solid rgba(100, 60, 180, 0.4);
+    border-bottom: 1px solid rgba(100, 60, 180, 0.4);
+  }
+
+  .tier-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+
+  .tier-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* V5 highlight row */
+  .tier-table tbody tr.highlight-row td {
+    color: #c084fc;
+    font-weight: 700;
+  }
+
+  /* Grade column */
+  .tier-table tbody td:first-child {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="section-header">
+    <div class="section-number">4</div>
+    <div class="section-title">팀 수익 & 직급 수익 — V1~V8 커뮤니티 파트너 등급</div>
+  </div>
+
+  <div class="section-desc">
+    기여도가 높을수록 수익이 커지는 8단계 파트너 시스템. 최고 등급 V8은 팀 하위 무한 깊이에서 80%의 수익 배분을 받을 수 있습니다.
+  </div>
+
+  <table class="tier-table">
+    <thead>
+      <tr>
+        <th>등급</th>
+        <th>개인 유동성</th>
+        <th>추천팀 유동성</th>
+        <th>믹싱 수익비</th>
+        <th>AI퀀트 수익비</th>
+        <th>등급 보너스</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>V1</td>
+        <td>100 U</td>
+        <td>20,000 U</td>
+        <td>10%</td>
+        <td>10%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V2</td>
+        <td>500 U</td>
+        <td>50,000 U</td>
+        <td>20%</td>
+        <td>20%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V3</td>
+        <td>1,000 U</td>
+        <td>150,000 U</td>
+        <td>30%</td>
+        <td>30%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V4</td>
+        <td>3,000 U</td>
+        <td>500,000 U</td>
+        <td>40%</td>
+        <td>40%</td>
+        <td>10%</td>
+      </tr>
+      <tr class="highlight-row">
+        <td>V5</td>
+        <td>5,000 U</td>
+        <td>1,500,000 U</td>
+        <td>50%</td>
+        <td>50%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V6</td>
+        <td>10,000 U</td>
+        <td>3,000,000 U</td>
+        <td>60%</td>
+        <td>60%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V7</td>
+        <td>10,000 U</td>
+        <td>5,000,000 U</td>
+        <td>70%</td>
+        <td>70%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V8</td>
+        <td>10,000 U</td>
+        <td>8,000,000 U</td>
+        <td>80%</td>
+        <td>80%</td>
+        <td>10%</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

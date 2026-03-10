@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XPLAY 수익 구조 완전 분석</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #070b14;
+    --bg-section: #0c1220;
+    --bg-card: rgba(15, 22, 42, 0.85);
+    --cyan: #00e5ff;
+    --purple: #b44aff;
+    --purple-light: #c084fc;
+    --pink: #ff4aad;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.65);
+    --text-dim: rgba(255,255,255,0.4);
+    --border: rgba(100, 60, 180, 0.25);
+    --glow-cyan: 0 0 20px rgba(0,229,255,0.3);
+    --glow-purple: 0 0 20px rgba(180,74,255,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    text-align: center;
+    padding: 48px 16px 36px;
+    background: linear-gradient(180deg, #0a0e1f 0%, #0f0825 40%, #070b14 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,229,255,0.12) 0%, rgba(180,74,255,0.08) 50%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .hero-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--cyan);
+    background: rgba(0,229,255,0.06);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  .section {
+    padding: 32px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), #6c3fb5);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .section h2 .accent {
+    color: var(--cyan);
+  }
+  .section-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(180,74,255,0.08));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .highlight-box .label {
+    font-size: 11px;
+    color: var(--purple-light);
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .highlight-box .value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .highlight-box .sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* ===== MINI CARDS ===== */
+  .mini-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .mini-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+  }
+  .mini-card .mc-label {
+    font-size: 10.5px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .mini-card .mc-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .mini-card .mc-value.cyan { color: var(--cyan); }
+  .mini-card .mc-value.purple { color: var(--purple-light); }
+  .mini-card .mc-value.pink { color: var(--pink); }
+
+  /* ===== TABLE ===== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 11.5px;
+  }
+  .data-table thead th {
+    background: rgba(100, 60, 180, 0.2);
+    color: var(--purple-light);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 10px 6px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table tbody td {
+    padding: 9px 6px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  .data-table tbody tr.hl td {
+    color: var(--purple-light);
+    font-weight: 700;
+  }
+  .data-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ===== FLOW STEPS ===== */
+  .flow-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .flow-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .flow-text {
+    flex: 1;
+  }
+  .flow-text .ft-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .flow-text .ft-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ===== INFO ROW ===== */
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 12.5px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .ir-label { color: var(--text-secondary); }
+  .info-row .ir-value { font-weight: 600; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 16px 0;
+  }
+
+  /* ===== NOTE ===== */
+  .note {
+    font-size: 11px;
+    color: var(--text-dim);
+    padding: 10px 12px;
+    background: rgba(0,229,255,0.04);
+    border-left: 2px solid var(--cyan);
+    border-radius: 4px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 16px 48px;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, #0a0520 100%);
+  }
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+  }
+  .footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .footer-url {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .footer-copy {
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ===== 3-COL CARDS ===== */
+  .tri-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tri-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .tri-card .tc-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 2px;
+  }
+  .tri-card .tc-label {
+    font-size: 9.5px;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-logo">
+    <img src="xplayxx.png" alt="XPLAY">
+  </div>
+  <h1>XPLAY</h1>
+  <div class="hero-sub">
+    수익 구조 완전 분석<br>
+    회사 이익 · 팀 수익 · 개인 수익 — 3가지 핵심 축
+  </div>
+  <div class="hero-tag">AI 자동 수익 × GameFi 듀얼 엔진</div>
+</div>
+
+<!-- ===== 1. 왜 수익이 나는가 ===== -->
+<div class="section">
+  <div class="section-num">1</div>
+  <h2>왜 수익이 나는가<br><span class="accent">— 회사의 3대 핵심 비즈니스</span></h2>
+  <p class="section-desc">XPLAY는 실제 비즈니스 모델에서 수익을 창출하며, 그 수익을 유저에게 분배합니다.</p>
+
+  <div class="tri-cards">
+    <div class="tri-card">
+      <div class="tc-value">3.2%</div>
+      <div class="tc-label">토큰 믹싱<br>엔진</div>
+    </div>
+    <div class="tri-card">
+      <div class="tc-value">6.5%</div>
+      <div class="tc-label">AI 퀀트<br>트레이딩</div>
+    </div>
+    <div class="tri-card">
+      <div class="tc-value">4.5%</div>
+      <div class="tc-label">바이낸스<br>마켓메이킹</div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-dot">A</div>
+    <div class="flow-text">
+      <div class="ft-title">토큰 믹싱 엔진 (AVG 3.2%)</div>
+      <div class="ft-desc">블록체인 프라이버시 기술. 체인 간 스왑, 자산 추적 불가 처리로 수수료 수익 발생</div>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-dot">B</div>
+    <div class="flow-text">
+      <div class="ft-title">AI 계량화 트레이딩 (AVG 6.5%)</div>
+      <div class="ft-desc">빅데이터 AI 알고리즘이 24시간 분석, 차익 실현으로 자산 증식</div>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-dot">C</div>
+    <div class="flow-text">
+      <div class="ft-title">바이낸스 AI Market Making (AVG 4.5%)</div>
+      <div class="ft-desc">전문가 팀과 AI 봇을 통한 유동성 공급 및 수익 공유</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. 게임 수수료 = 회사 자원 ===== -->
+<div class="section">
+  <div class="section-num">2</div>
+  <h2>게임 수수료가 회사 자원<br><span class="accent">— BTC 초단타 예측 게임</span></h2>
+  <p class="section-desc">AI 유저 유입을 통한 비트코인 30초/1분/5분 롱숏 예측 게임. 누구나 쉽게 참여하고, 수수료가 플랫폼의 핵심 수익원이 됩니다.</p>
+
+  <div class="mini-cards">
+    <div class="mini-card">
+      <div class="mc-label">라운드 주기</div>
+      <div class="mc-value cyan">30초 / 1분 / 5분</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-label">게임 수수료율</div>
+      <div class="mc-value purple">5%</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-label">글로벌 목표 유저</div>
+      <div class="mc-value cyan">80,000명</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-label">30초당 베팅 인원</div>
+      <div class="mc-value purple">100명</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="label">$100 베팅 기준 · 일일 수수료 수익</div>
+    <div class="value">$1,440,000</div>
+    <div class="sub">100명 × $100 × 2,880라운드/일 × 5% = 일 144만 달러</div>
+  </div>
+
+  <div class="note">매일 지급되는 5 USDT 수익금으로 누구나 부담 없이 참여 가능. 올인 로또(9% 수수료)와 함께 회사의 핵심 수수료 수익원입니다.</div>
+</div>
+
+<!-- ===== 3. 5 USDT 수익 분배 & 개인 수익 ===== -->
+<div class="section">
+  <div class="section-num">3</div>
+  <h2>개인 수익 & 5 USDT 분배<br><span class="accent">— AI 스테이킹 봇 자동 수익</span></h2>
+  <p class="section-desc">5가지 AI 봇이 기간별 맞춤 수익을 설계합니다. 수익이 발생하면 20% 수수료 차감 후 5 USDT가 자동으로 지갑에 입금됩니다.</p>
+
+  <div class="highlight-box">
+    <div class="label">수익 분배 구조</div>
+    <div class="value" style="font-size:16px;">수익 발생 → 20% 수수료 차감 → 5 USDT 자동 입금</div>
+    <div class="sub">차감된 20% = 플랫폼의 핵심 수익원</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Bot</th>
+        <th>기간</th>
+        <th>일일 수익률</th>
+        <th>APY</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sprint</td>
+        <td>7일</td>
+        <td>0.3~0.6%</td>
+        <td>~880%</td>
+      </tr>
+      <tr>
+        <td>Velocity</td>
+        <td>30일</td>
+        <td>0.6~0.8%</td>
+        <td>~1,740%</td>
+      </tr>
+      <tr>
+        <td>Momentum</td>
+        <td>90일</td>
+        <td>0.8~1.0%</td>
+        <td>~3,580%</td>
+      </tr>
+      <tr>
+        <td>Catalyst</td>
+        <td>180일</td>
+        <td>1.0~1.3%</td>
+        <td>~7,890%</td>
+      </tr>
+      <tr class="hl">
+        <td>Quantum</td>
+        <td>360일</td>
+        <td>1.3~1.8%</td>
+        <td>~17,145%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <div class="label">10,000 USDT 투입 · Quantum Bot 360일 시뮬레이션</div>
+    <div class="value" style="font-size:16px;">264,000 ~ 1,714,500 U</div>
+    <div class="sub">일평균 1.3~1.8% 복리 기준 연간 예상 순이익</div>
+  </div>
+</div>
+
+<!-- ===== 4. 직추천 수익 ===== -->
+<div class="section">
+  <div class="section-num">4</div>
+  <h2>직추천 수익<br><span class="accent">— 보급 분열, 무한 수익</span></h2>
+  <p class="section-desc">직접 추천한 인원과 개인 유동성 실적을 달성하면 최대 6세대까지 추천 보상이 해제됩니다.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>유효 직추</th>
+        <th>해제 대수</th>
+        <th>개인 유동성</th>
+        <th>보상 비율</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl">
+        <td>1명</td>
+        <td>1</td>
+        <td>100 U</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>2명</td>
+        <td>2</td>
+        <td>500 U</td>
+        <td>5%</td>
+      </tr>
+      <tr>
+        <td>3명</td>
+        <td>3</td>
+        <td>1,000 U</td>
+        <td>3%</td>
+      </tr>
+      <tr>
+        <td>4명</td>
+        <td>4</td>
+        <td>1,500 U</td>
+        <td>1%</td>
+      </tr>
+      <tr>
+        <td>5명</td>
+        <td>5</td>
+        <td>2,000 U</td>
+        <td>1%</td>
+      </tr>
+      <tr>
+        <td>6명</td>
+        <td>6</td>
+        <td>3,000 U</td>
+        <td>1%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">1명만 직추해도 10%의 보상을 즉시 받을 수 있으며, 6세대까지 누적 수익이 가능합니다.</div>
+</div>
+
+<!-- ===== 5. 팀 수익 & 직급 수익 ===== -->
+<div class="section">
+  <div class="section-num">5</div>
+  <h2>팀 수익 & 직급 수익<br><span class="accent">— V1~V8 커뮤니티 파트너 등급</span></h2>
+  <p class="section-desc">기여도가 높을수록 수익이 커지는 8단계 파트너 시스템. 최고 등급 V8은 팀 하위 무한 깊이에서 80%의 수익 배분을 받을 수 있습니다.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>등급</th>
+        <th>개인</th>
+        <th>추천팀</th>
+        <th>믹싱</th>
+        <th>AI퀀트</th>
+        <th>보너스</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>V1</td>
+        <td>100U</td>
+        <td>20K</td>
+        <td>10%</td>
+        <td>10%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V2</td>
+        <td>500U</td>
+        <td>50K</td>
+        <td>20%</td>
+        <td>20%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V3</td>
+        <td>1KU</td>
+        <td>150K</td>
+        <td>30%</td>
+        <td>30%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V4</td>
+        <td>3KU</td>
+        <td>500K</td>
+        <td>40%</td>
+        <td>40%</td>
+        <td>10%</td>
+      </tr>
+      <tr class="hl">
+        <td>V5</td>
+        <td>5KU</td>
+        <td>1.5M</td>
+        <td>50%</td>
+        <td>50%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V6</td>
+        <td>10KU</td>
+        <td>3M</td>
+        <td>60%</td>
+        <td>60%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V7</td>
+        <td>10KU</td>
+        <td>5M</td>
+        <td>70%</td>
+        <td>70%</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>V8</td>
+        <td>10KU</td>
+        <td>8M</td>
+        <td>80%</td>
+        <td>80%</td>
+        <td>10%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <div class="label">V5 노드 수익 시뮬레이션 (보수적 예측)</div>
+    <div class="value" style="font-size:16px;">연 5,763,350 USDT</div>
+    <div class="sub">팀관리 4,927,500 + 개인 32,850 + 등급보상 803,000</div>
+  </div>
+</div>
+
+<!-- ===== 6. 토큰 이코노믹 ===== -->
+<div class="section">
+  <div class="section-num">6</div>
+  <h2>XP 토큰 이코노믹<br><span class="accent">— 극한 디플레이션 가치 모델</span></h2>
+  <p class="section-desc">총 2,100만 개 발행, 2,000만 개 소각 목표. 수익으로만 구매 가능한 희소성 극대화 설계.</p>
+
+  <div class="mini-cards">
+    <div class="mini-card">
+      <div class="mc-label">총 발행량</div>
+      <div class="mc-value cyan">21,000,000 XP</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-label">소각 후 잔존</div>
+      <div class="mc-value pink">1,000,000 XP</div>
+    </div>
+  </div>
+
+  <div class="flow-step">
+    <div class="flow-dot">1</div>
+    <div class="flow-text">
+      <div class="ft-title">수익 발생</div>
+      <div class="ft-desc">AI 로봇 또는 게임으로 USDT 이익 획득</div>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-dot">2</div>
+    <div class="flow-text">
+      <div class="ft-title">구매 한도 부여</div>
+      <div class="ft-desc">시스템이 실제 USDT 이익에 비례하여 XP 구매 한도 부여</div>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-dot">3</div>
+    <div class="flow-text">
+      <div class="ft-title">XP 토큰 선형 획득</div>
+      <div class="ft-desc">한도를 사용하여 극강 상승 잠재력의 전용 자산 획득</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="info-row">
+    <span class="ir-label">거버넌스</span>
+    <span class="ir-value" style="color:var(--cyan);">투표 참여권</span>
+  </div>
+  <div class="info-row">
+    <span class="ir-label">수익 부스트</span>
+    <span class="ir-value" style="color:var(--purple-light);">보상 증가</span>
+  </div>
+  <div class="info-row">
+    <span class="ir-label">VIP 특전</span>
+    <span class="ir-value" style="color:var(--pink);">프리미엄 액세스</span>
+  </div>
+  <div class="info-row">
+    <span class="ir-label">가치 상승</span>
+    <span class="ir-value" style="color:var(--cyan);">수수료 소각 + 바이백</span>
+  </div>
+</div>
+
+<!-- ===== 7. 왜 XPLAY인가 ===== -->
+<div class="section">
+  <div class="section-num">7</div>
+  <h2>생태계 선순환 플라이휠<br><span class="accent">— 수익이 수익을 만드는 구조</span></h2>
+  <p class="section-desc">AI 자동 수익 → 지갑 잔고 증가 → 게임 참여 → 수수료 발생 → 수익 풀 확장 → 스테이킹 보상 강화 → 커뮤니티 유입 → 재참여</p>
+
+  <div class="mini-cards">
+    <div class="mini-card">
+      <div class="mc-label">회사 이익</div>
+      <div class="mc-value cyan" style="font-size:12px;">믹싱 + AI + MM + 게임수수료</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-label">개인 수익</div>
+      <div class="mc-value purple" style="font-size:12px;">AI봇 일 최대 1.8% + GameFi</div>
+    </div>
+  </div>
+  <div class="highlight-box">
+    <div class="label">팀 수익</div>
+    <div class="value" style="font-size:15px;">V1~V8 최대 80% 분배</div>
+    <div class="sub">커뮤니티 확장이 핵심 수익 동력</div>
+  </div>
+
+  <div class="note">사용자의 수익 활동과 게임 참여가 플랫폼 가치를 높이고, 높아진 가치가 다시 더 큰 보상으로 돌아가는 무한 확장형 생태계입니다.</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <div class="footer-logo">
+    <img src="xplayxx.png" alt="XPLAY">
+  </div>
+  <div class="footer-url">WWW.XPLAY.IO</div>
+  <div class="footer-copy">AI 자동 수익 × GameFi 듀얼 엔진 — 지금 시작하세요</div>
+</div>
+
+</body>
+</html>
